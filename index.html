@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Favourite Subjects — Interactive Worksheet (A1)</title>
+  <style>
+    :root{
+      --sky:#0ea5e9;
+      --amber:#f59e0b;
+      --emerald:#10b981;
+      --bg:#ffffff;
+      --muted:#6b7280;
+      --card:#ffffff;
+      --green:#16a34a;
+      --red:#ef4444;
+      --shadow: 0 4px 10px rgba(2,6,23,0.06);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    body{background: #f8fafc; margin:0; padding:24px; color:#111827;}
+    .wrap{max-width:1000px; margin:0 auto;}
+    header{display:flex; gap:16px; align-items:center; margin-bottom:18px;}
+    h1{margin:0; color:var(--sky); font-size:22px;}
+    p.lead{margin:0; color:var(--muted); font-size:13px}
+    .tabs{display:flex; gap:8px; margin-bottom:16px;}
+    .tab{padding:8px 14px; border-radius:10px; background:#f1f5f9; color:var(--sky); cursor:pointer; font-weight:600; border:none;}
+    .tab.active{background:var(--sky); color:#fff;}
+    .container{display:grid; grid-template-columns:2fr 1fr; gap:16px;}
+    .card{background:var(--card); border-radius:12px; padding:14px; box-shadow:var(--shadow);}
+    .block-title{display:flex; align-items:center; gap:10px; margin-bottom:8px;}
+    .small{font-size:13px; color:var(--muted);}
+    textarea, input[type="text"]{width:100%; padding:8px; border-radius:8px; border:1px solid #e6edf3; box-sizing:border-box; font-size:14px;}
+    .btn{padding:8px 12px; border-radius:8px; border:none; cursor:pointer; font-weight:600}
+    .btn.check{background:var(--sky); color:#fff;}
+    .btn.clear{background:#eef2ff; color:var(--sky);}
+    .btn.ghost{background:#f3f4f6; color:#374151;}
+    .icons{display:flex; gap:12px; flex-wrap:wrap;}
+    .icon-row{display:flex; gap:10px; align-items:center; margin-bottom:8px;}
+    .icon-label{font-size:13px; color:#0f172a;}
+    .badge{display:inline-block; padding:6px 8px; border-radius:8px; background:#f8fafc; border:1px solid #eef2ff; font-weight:600; font-size:13px;}
+    .answer.correct{border:2px solid var(--green); background:#ecfdf5;}
+    .answer.wrong{border:2px solid var(--red); background:#fff1f2;}
+    .aside .card{display:flex; flex-direction:column; gap:10px;}
+    .teacher-key{margin-top:10px; font-size:13px; color:var(--muted);}
+    footer{margin-top:18px; font-size:12px; color:var(--muted); text-align:center;}
+    /* responsive */
+    @media (max-width:900px){ .container{grid-template-columns:1fr;} header{flex-direction:column; align-items:flex-start} }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <!-- Student icon SVG -->
+      <svg width="80" height="80" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+        <rect width="120" height="120" rx="14" fill="#eef2ff"/>
+        <g transform="translate(16,14)">
+          <circle cx="24" cy="24" r="18" fill="#FFD6A5"/>
+          <rect x="6" y="66" width="60" height="8" rx="4" fill="#C7F9E3" />
+          <path d="M6 58 C12 44 36 44 48 58" fill="#FFE9D6" />
+        </g>
+      </svg>
+      <div>
+        <h1>Favourite Subjects — Interactive Worksheet (A1)</h1>
+        <p class="lead">Reading · Grammar · Writing · Listening — colorful blocks, images, and instant feedback. Works offline: open <strong>index.html</strong>.</p>
+      </div>
+    </header>
+
+    <div class="tabs" role="tablist" aria-label="Worksheet tabs">
+      <button class="tab active" data-tab="reading">Reading</button>
+      <button class="tab" data-tab="grammar" style="background:#fff8ed; color:var(--amber)">Grammar</button>
+      <button class="tab" data-tab="writing" style="background:#ecfdf5; color:var(--emerald)">Writing</button>
+      <button class="tab" data-tab="listening" style="background:#f0f9ff; color:var(--sky)">Listening</button>
+      <label style="margin-left:auto; display:flex; gap:8px; align-items:center; font-size:13px;">
+        <input type="checkbox" id="showKey" /> <span style="color:var(--muted)">Show teacher key</span>
+      </label>
+    </div>
+
+    <div class="container">
+      <main class="card" id="mainCard">
+        <!-- Reading content -->
+        <section id="readingSection">
+          <div class="block-title"><h2 style="margin:0; color:var(--sky)">Story: Tony’s School Week</h2></div>
+          <p style="color:var(--muted)">Tony Mitchell is a student at Merton Secondary School. He is in class <strong>8C</strong>. Tony likes studying and going to his after-school clubs. On Mondays, he has <strong>Maths</strong> and <strong>English</strong>. On Tuesdays, he has <strong>Science</strong> and <strong>Geography</strong>. On Wednesdays, he goes to his IT club and plays football in PE. Tony’s favourite subject is <strong>Science</strong> because he likes doing experiments. He also enjoys Geography because he wants to travel around the world. His least favourite subject is <strong>History</strong>. After school, Tony sometimes listens to music or meets his friends in <strong>Room D</strong>.</p>
+
+          <div style="margin-top:12px">
+            <h3 style="margin:0 0 8px 0;">Reading Comprehension</h3>
+            <p class="small">Answer the questions in full sentences or short answers.</p>
+
+            <div id="readingQuestions" style="display:grid; gap:10px; margin-top:8px;">
+              <div>
+                <label>1. What class is Tony in?</label>
+                <input type="text" id="r1" placeholder="e.g. He is in class 8C." class="answer" />
+                <div class="teacher-key" data-key="r1" style="display:none">Answer: Class 8C</div>
+              </div>
+              <div>
+                <label>2. What subjects does he have on Mondays?</label>
+                <input type="text" id="r2" placeholder="e.g. Maths and English" class="answer" />
+                <div class="teacher-key" data-key="r2" style="display:none">Answer: Maths and English</div>
+              </div>
+              <div>
+                <label>3. Why does Tony like Science?</label>
+                <input type="text" id="r3" placeholder="e.g. Because he likes doing experiments" class="answer" />
+                <div class="teacher-key" data-key="r3" style="display:none">Answer: Because he likes doing experiments</div>
+              </div>
+              <div>
+                <label>4. What is Tony’s least favourite subject?</label>
+                <input type="text" id="r4" placeholder="e.g. History" class="answer" />
+                <div class="teacher-key" data-key="r4" style="display:none">Answer: History</div>
+              </div>
+              <div>
+                <label>5. Where does Tony meet his friends after school?</label>
+                <input type="text" id="r5" placeholder="e.g. In Room D" class="answer" />
+                <div class="teacher-key" data-key="r5" style="display:none">Answer: Room D</div>
+              </div>
+            </div>
+
+            <div style="margin-top:12px; display:flex; gap:8px;">
+              <button class="btn check" id="checkReading">Check answers</button>
+              <button class="btn clear" id="clearReading">Clear</button>
+            </div>
+
+            <div id="readingFeedback" style="margin-top:10px; display:none;"></div>
+
+          </div>
+        </section>
+
+        <!-- Grammar content -->
+        <section id="grammarSection" style="display:none;">
+          <div class="block-title"><h2 style="margin:0; color:var(--amber)">Grammar focus — Present Simple</h2></div>
+          <p class="small">Complete the sentences with the correct form of the verb in brackets.</p>
+
+          <div style="margin-top:8px; display:grid; gap:10px;">
+            <div>
+              <label>1. Tony ___ (like) Science.</label>
+              <input type="text" id="g1" placeholder="e.g. likes" class="answer" />
+              <div class="teacher-key" data-key="g1" style="display:none">Answer: likes</div>
+            </div>
+            <div>
+              <label>2. He ___ (not enjoy) History.</label>
+              <input type="text" id="g2" placeholder="e.g. doesn't enjoy" class="answer" />
+              <div class="teacher-key" data-key="g2" style="display:none">Answer: doesn't enjoy</div>
+            </div>
+            <div>
+              <label>3. On Mondays, he ___ (have) English and Maths.</label>
+              <input type="text" id="g3" placeholder="e.g. has" class="answer" />
+              <div class="teacher-key" data-key="g3" style="display:none">Answer: has</div>
+            </div>
+            <div>
+              <label>4. After school, he sometimes ___ (meet) his friends.</label>
+              <input type="text" id="g4" placeholder="e.g. meets" class="answer" />
+              <div class="teacher-key" data-key="g4" style="display:none">Answer: meets</div>
+            </div>
+            <div>
+              <label>5. His friends ___ (be) in Room D.</label>
+              <input type="text" id="g5" placeholder="e.g. are" class="answer" />
+              <div class="teacher-key" data-key="g5" style="display:none">Answer: are</div>
+            </div>
+          </div>
+
+          <div style="margin-top:12px; display:flex; gap:8px;">
+            <button class="btn" id="checkGrammar" style="background:var(--amber); color:#fff;">Check answers</button>
+            <button class="btn clear" id="clearGrammar">Clear</button>
+          </div>
+
+          <div id="grammarFeedback" style="margin-top:10px; display:none;"></div>
+        </section>
+
+        <!-- Writing content -->
+        <section id="writingSection" style="display:none;">
+          <div class="block-title"><h2 style="margin:0; color:var(--emerald)">Writing Task</h2></div>
+          <p class="small">Write a short paragraph about yourself. Use the model below.</p>
+
+          <div style="display:grid; gap:10px; margin-top:8px;">
+            <div style="background:#f0f9ff; padding:10px; border-radius:8px;">My name is Alex. I am in class 8A. My favourite subject is Science because I like doing experiments. I don’t like History.</div>
+            <textarea id="writing" placeholder="My name is...&#10;I am in class...&#10;My favourite subject is... because...&#10;I don’t like..." rows="7"></textarea>
+
+            <div style="display:flex; gap:8px;">
+              <button class="btn check" id="checkWriting" style="background:var(--emerald); color:#fff;">Check answers</button>
+              <button class="btn clear" id="clearWriting">Clear</button>
+            </div>
+
+            <div id="writingFeedback" style="margin-top:10px; display:none;"></div>
+            <div class="teacher-key" id="writingKey" style="display:none; margin-top:8px;">Teacher suggestions: Use capital letters at the start of sentences and for names. Make sentences short and clear. Check spelling of subject names.</div>
+          </div>
+        </section>
+
+        <!-- Listening content -->
+        <section id="listeningSection" style="display:none;">
+          <div class="block-title"><h2 style="margin:0; color:var(--sky)">Listening — At School</h2></div>
+          <p class="small">Listen to the short recording. Then choose the correct answer.</p>
+
+          <div style="margin-top:8px; display:grid; gap:10px;">
+            <div>
+              <button class="btn" id="playAudio" style="background:#eef2ff; color:var(--sky);">Play</button>
+              <button class="btn ghost" id="stopAudio">Stop</button>
+              <div style="font-size:13px; color:var(--muted); margin-top:6px;">(voice: female, reads: “Hi, I’m Tony. My favourite subject is Science because I love experiments.”)</div>
+            </div>
+
+            <div>
+              <p style="margin:6px 0;">What is Tony’s favourite subject?</p>
+              <label><input type="radio" name="listen" value="Maths"> Maths</label><br>
+              <label><input type="radio" name="listen" value="Science"> Science</label><br>
+              <label><input type="radio" name="listen" value="PE"> PE</label><br>
+              <label><input type="radio" name="listen" value="Art"> Art</label>
+            </div>
+
+            <div style="display:flex; gap:8px;">
+              <button class="btn check" id="checkListening" style="background:var(--sky); color:#fff;">Check Answer</button>
+              <button class="btn clear" id="clearListening">Clear</button>
+            </div>
+
+            <div id="listeningFeedback" style="margin-top:10px; display:none;"></div>
+          </div>
+        </section>
+
+      </main>
+
+      <aside class="aside">
+        <div class="card">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <!-- Maths SVG -->
+            <svg width="64" height="64" viewBox="0 0 64 64"><rect rx="8" width="64" height="64" fill="#DDEFFD"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-size="18" fill="#1E3A8A" font-family="sans-serif">2+2</text></svg>
+            <div><div class="icon-label">Maths</div><div class="small">Numbers & problems</div></div>
+          </div>
+
+          <div style="display:flex; align-items:center; gap:10px;">
+            <!-- Science SVG -->
+            <svg width="64" height="64" viewBox="0 0 64 64"><rect rx="8" width="64" height="64" fill="#E6FFFA"/><g transform="translate(8,12)"><ellipse cx="24" cy="36" rx="14" ry="6" fill="#9AE6B4"/><path d="M12 6 L36 6 L28 34 L20 34 Z" fill="#38B2AC"/></g></svg>
+            <div><div class="icon-label" style="color:#047857">Science</div><div class="small">Experiments & labs</div></div>
+          </div>
+
+          <div style="display:flex; align-items:center; gap:10px;">
+            <!-- Music SVG -->
+            <svg width="64" height="64" viewBox="0 0 64 64"><rect rx="8" width="64" height="64" fill="#FFF7ED"/><path d="M18 20 L18 38 L38 32 L38 14 Z" fill="#F59E0B"/><circle cx="44" cy="44" r="6" fill="#F97316"/></svg>
+            <div><div class="icon-label" style="color:#b45309">Music</div><div class="small">Songs & instruments</div></div>
+          </div>
+
+          <div style="display:flex; align-items:center; gap:10px;">
+            <!-- PE SVG -->
+            <svg width="64" height="64" viewBox="0 0 64 64"><rect rx="8" width="64" height="64" fill="#FFE4E6"/><circle cx="32" cy="28" r="8" fill="#FB7185"/><path d="M20 44 L44 44" stroke="#E11D48" stroke-width="4" stroke-linecap="round"/></svg>
+            <div><div class="icon-label" style="color:#be123c">PE</div><div class="small">Sport & games</div></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:12px;">
+          <h4 style="margin:0 0 8px 0">Listening (demo)</h4>
+          <p class="small">The audio is generated by your browser's speech synthesis (female voice). If you prefer, you can replace it with an MP3 file later.</p>
+          <audio controls style="width:100%; display:none"></audio>
+        </div>
+
+        <div class="card" style="margin-top:12px; display:flex; gap:10px; align-items:center;">
+          <!-- School SVG -->
+          <svg width="120" height="80" viewBox="0 0 120 80"><rect x="0" y="24" width="120" height="56" rx="6" fill="#FEF3C7"/><path d="M60 0 L4 28 L116 28 Z" fill="#FDE68A"/><rect x="20" y="40" width="24" height="28" fill="#FCD34D"/><rect x="76" y="40" width="24" height="28" fill="#FCD34D"/></svg>
+          <div><div style="font-weight:700; color:#0f172a">Merton Secondary</div><div class="small">A colourful place to learn!</div></div>
+        </div>
+      </aside>
+    </div>
+
+    <footer>Worksheet created for classroom use — A1 level. Open this file in any modern browser. If speech doesn't work, try Chrome or Edge and allow site audio.</footer>
+  </div>
+
+<script>
+(function(){
+  // Answer keys (normalized to lower-case)
+  const readingKey = {
+    r1: '8c',
+    r2: 'maths and english',
+    r3_contains: 'experiment',
+    r4: 'history',
+    r5: 'room d'
+  };
+  const grammarKey = {
+    g1: 'likes',
+    g2_variants: ['doesn\\'t enjoy','does not enjoy','doesnt enjoy'],
+    g3: 'has',
+    g4: 'meets',
+    g5: 'are'
+  };
+
+  // Tabs
+  const tabs = document.querySelectorAll('.tab');
+  tabs.forEach(t => t.addEventListener('click', ()=>{
+    tabs.forEach(x=>x.classList.remove('active'));
+    t.classList.add('active');
+    const tabName = t.getAttribute('data-tab');
+    document.getElementById('readingSection').style.display = tabName==='reading'? 'block':'none';
+    document.getElementById('grammarSection').style.display = tabName==='grammar'? 'block':'none';
+    document.getElementById('writingSection').style.display = tabName==='writing'? 'block':'none';
+    document.getElementById('listeningSection').style.display = tabName==='listening'? 'block':'none';
+  }));
+
+  // Show teacher key toggle
+  document.getElementById('showKey').addEventListener('change', (e)=>{
+    const show = e.target.checked;
+    document.querySelectorAll('.teacher-key').forEach(el=>el.style.display = show ? 'block' : 'none');
+    document.getElementById('writingKey').style.display = show ? 'block' : 'none';
+  });
+
+  // Reading check
+  document.getElementById('checkReading').addEventListener('click', ()=>{
+    const results = [];
+    for(let i=1;i<=5;i++){
+      const id = 'r'+i;
+      const el = document.getElementById(id);
+      const val = (el.value||'').trim().toLowerCase();
+      el.classList.remove('correct','wrong');
+      let ok = false;
+      if(id==='r3'){
+        ok = val.includes(readingKey.r3_contains) || val.includes('doing experiments') || val.includes('like');
+      } else {
+        const key = readingKey[id].toLowerCase();
+        ok = val.includes(key) || val===key;
+      }
+      if(ok){ el.classList.add('correct'); results.push({id,ok:true}); } else { el.classList.add('wrong'); results.push({id,ok:false}); }
+    }
+    // show feedback summary
+    const fb = document.getElementById('readingFeedback');
+    fb.style.display='block';
+    fb.innerHTML = '<strong>Reading result:</strong><br>' + results.map(r=> `<div style="color:${r.ok? '#166534' : '#b91c1c'}; font-size:13px;">${r.id.toUpperCase()}: ${r.ok? 'Correct' : 'Check again'}</div>`).join('');
+  });
+
+  document.getElementById('clearReading').addEventListener('click', ()=>{
+    for(let i=1;i<=5;i++){ const el=document.getElementById('r'+i); el.value=''; el.classList.remove('correct','wrong'); }
+    document.getElementById('readingFeedback').style.display='none';
+  });
+
+  // Grammar check
+  document.getElementById('checkGrammar').addEventListener('click', ()=>{
+    const results=[];
+    for(let i=1;i<=5;i++){
+      const id = 'g'+i;
+      const el = document.getElementById(id);
+      const val = (el.value||'').trim().toLowerCase();
+      el.classList.remove('correct','wrong');
+      let ok=false;
+      if(id==='g2'){
+        ok = grammarKey.g2_variants.some(v=> v===val);
+      } else {
+        ok = val===grammarKey[id];
+      }
+      if(ok){ el.classList.add('correct'); results.push({id,ok:true}); } else { el.classList.add('wrong'); results.push({id,ok:false}); }
+    }
+    const fb = document.getElementById('grammarFeedback');
+    fb.style.display='block';
+    fb.innerHTML = '<strong>Grammar result:</strong><br>' + results.map(r=> `<div style="color:${r.ok? '#166534' : '#b91c1c'}; font-size:13px;">${r.id.toUpperCase()}: ${r.ok? 'Correct' : 'Check again'}</div>`).join('');
+  });
+  document.getElementById('clearGrammar').addEventListener('click', ()=>{
+    for(let i=1;i<=5;i++){ const el=document.getElementById('g'+i); el.value=''; el.classList.remove('correct','wrong'); }
+    document.getElementById('grammarFeedback').style.display='none';
+  });
+
+  // Writing check (simple suggestions)
+  document.getElementById('checkWriting').addEventListener('click', ()=>{
+    const txt = (document.getElementById('writing').value||'').trim();
+    const fb = document.getElementById('writingFeedback');
+    fb.style.display='block';
+    if(txt.length<20){ fb.innerHTML = '<div style="color:#b91c1c">Try to write 3–4 short sentences. Add a reason with \"because\" for your favourite subject.</div>'; }
+    else { fb.innerHTML = '<div style="color:#166534">Good job — teacher suggestion: check capital letters and spelling. Use \"because\" to give a reason.</div>'; }
+  });
+  document.getElementById('clearWriting').addEventListener('click', ()=>{ document.getElementById('writing').value=''; document.getElementById('writingFeedback').style.display='none'; });
+
+  // Listening: use Web Speech API (female voice) to speak demo text
+  const demoText = "Hi, I am Tony. My favourite subject is Science because I love experiments.";
+  let utterance = null;
+
+  function speakDemo() {
+    if(window.speechSynthesis){
+      window.speechSynthesis.cancel();
+      utterance = new SpeechSynthesisUtterance(demoText);
+      // Choose a female voice if available
+      const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+      // prefer voices that contain 'female' or common female names; fallback to first
+      let chosen = voices.find(v => /female|woman|frau|kate|susan|zira|samantha|lina|alva|google UK English Female|Google UK English Female/i.test(v.name + ' ' + v.lang));
+      if(!chosen && voices.length) chosen = voices.find(v=>/en/i.test(v.lang)) || voices[0];
+      if(chosen) utterance.voice = chosen;
+      utterance.rate = 0.95;
+      utterance.pitch = 1.05;
+      window.speechSynthesis.speak(utterance);
+    } else {
+      alert('Speech synthesis not supported in this browser. Try Chrome or Edge.');
+    }
+  }
+  document.getElementById('playAudio').addEventListener('click', ()=>{
+    // Some browsers require voices to be loaded asynchronously
+    if(window.speechSynthesis && window.speechSynthesis.getVoices().length===0){
+      // wait for voices to load
+      window.speechSynthesis.onvoiceschanged = function(){ speakDemo(); };
+      // also call speak after short timeout
+      setTimeout(speakDemo, 300);
+    } else {
+      speakDemo();
+    }
+  });
+  document.getElementById('stopAudio').addEventListener('click', ()=>{ if(window.speechSynthesis) window.speechSynthesis.cancel(); });
+
+  // Listening answer check
+  document.getElementById('checkListening').addEventListener('click', ()=>{
+    const choices = document.getElementsByName('listen');
+    let selected = null;
+    for(const c of choices){ if(c.checked) selected = c.value; }
+    const fb = document.getElementById('listeningFeedback');
+    fb.style.display='block';
+    if(!selected){ fb.innerHTML = '<div style="color:#b91c1c">Please choose an answer.</div>'; return; }
+    if(selected==='Science'){ fb.innerHTML = '<div style="color:#166534">Correct — Tony says Science is his favourite subject.</div>'; }
+    else { fb.innerHTML = '<div style="color:#b91c1c">Incorrect — listen again and try.</div>'; }
+  });
+  document.getElementById('clearListening').addEventListener('click', ()=>{
+    const choices = document.getElementsByName('listen');
+    for(const c of choices){ c.checked = false; }
+    document.getElementById('listeningFeedback').style.display='none';
+  });
+
+})();
+</script>
+</body>
+</html>
